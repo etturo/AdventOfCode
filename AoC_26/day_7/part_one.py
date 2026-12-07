@@ -113,6 +113,8 @@ class Parser:
     def _solve_name(self, name: str, visiting: set[str]) -> tuple[int, int]:
         if name in self.__locations:
             return self.__locations[name]
+        if name not in self.__by_name:
+            raise KeyError(f"Missing definition for location '{name}' (chain: {list(visiting)})")
         if name in visiting:
             raise ValueError(f"Cycle detected for {name}")
         visiting.add(name)
