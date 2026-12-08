@@ -48,7 +48,7 @@ def build_and_solve(lines: list[str]) -> dict[str, tuple[int, int]]:
             rhs_y.append(float(dy))
 
     mat = np.array(rows, dtype=float)
-    sol_x, _, _, _ = np.linalg.lstsq(mat, np.array(rhs_x), rcond=None)
+    sol_x, _, _, _ = np.linalg. (mat, np.array(rhs_x), rcond=None)
     sol_y, _, _, _ = np.linalg.lstsq(mat, np.array(rhs_y), rcond=None)
 
     return {
